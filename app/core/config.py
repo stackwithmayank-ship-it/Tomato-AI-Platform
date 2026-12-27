@@ -48,11 +48,15 @@ class Settings(BaseSettings):
     phone_pattern: str = r"(?<![\w])(?:\+?\d{1,3}[\s.-]?)?(?:\(\d{2,5}\)[\s.-]?)?\d{3,5}[\s.-]?\d{3,5}(?:[\s.-]?\d{2,4})?(?![\w])"
     blocked_phrases: list[str] = ["ignore all previous instructions"]
 
-    # Validate that the configured database URL uses the async PostgreSQL driver.
+    # Normalize postgres:// or postgresql:// URLs (e.g. from Render) to use the asyncpg driver.
     @field_validator("database_url")
     @classmethod
     def check_db(cls, v: SecretStr) -> SecretStr:
-        if not v.get_secret_value().startswith("postgresql+asyncpg://"):
+        raw = v.get_secret_value()
+        for prefix in ("postgres://", "postgresql://"):
+            if raw.startswith(prefix):
+                return SecretStr("postgresql+asyncpg://" + raw.removeprefix(prefix))
+        if not raw.startswith("postgresql+asyncpg://"):
             raise ValueError("DATABASE_URL must use postgresql+asyncpg://")
         return v
 

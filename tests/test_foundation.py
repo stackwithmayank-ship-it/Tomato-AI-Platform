@@ -46,3 +46,10 @@ def test_bad_config_hides_value():
     with pytest.raises(ValidationError) as e:
         Settings(**{**CFG, "database_url": "mysql://u:hunter2@h/db"})
     assert "hunter2" not in str(e.value)
+
+
+# Verify standard postgres:// and postgresql:// URLs are normalized to postgresql+asyncpg://.
+def test_postgres_url_normalized():
+    for scheme in ("postgres://", "postgresql://"):
+        s = Settings(**{**CFG, "database_url": f"{scheme}u:p@host:5432/db"})
+        assert s.database_url.get_secret_value() == "postgresql+asyncpg://u:p@host:5432/db"
