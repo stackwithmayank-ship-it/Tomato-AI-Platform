@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tomato AI Platform – Entity Relationship Diagram</title>
+  <style>
+    body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 24px; color: #172033; background: #f4f6fb; }
+    .wrap { max-width: 1400px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 14px; border: 1px solid #e3e7f0; }
+    .toc a { text-decoration: none; color: #d93b2b; font-weight: 600; }
+    .file { margin-top: 28px; }
+    .mermaid { border: 1px solid #e3e7f0; border-radius: 12px; padding: 16px; background: #fff; overflow-x: auto; }
+    .meta { color: #647089; font-size: 14px; margin-bottom: 12px; }
+    .links { margin: 6px 0 14px; font-size: 13px; }
+    .links a { color: #d93b2b; text-decoration: none; font-weight: 600; }
+    hr { margin: 24px 0; border: none; border-top: 1px solid #e3e7f0; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: "default" });</script>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Tomato AI Platform — Entity Relationship Diagram</h1>
+    <div class="meta">Generated from SQLAlchemy ORM models in <code>app/db/models.py</code>.</div>
+    <h3>Tables by File</h3>
+    <div class="toc">
+      <ul>
+        <li><a href="#models_py">models.py (13 tables)</a></li>
+      </ul>
+    </div>
+    <hr/>
+<div class="file" id="models_py">
+  <h2>models.py</h2>
+  <div class="links"><a href="models.py.md">View Markdown (models.py.md)</a></div>
+  <div class="mermaid">
+erDiagram
+    Prompt ||--o{ PromptAlias : prompt_id
+    Prompt ||--o{ PromptAuditEvent : prompt_id
+    Prompt ||--o{ PromptVersion : prompt_id
+    Team ||--o{ ApiKey : team_id
+    Team ||--o{ BudgetEvent : team_id
+    Team ||--o{ EvalDataset : team_id
+    Team ||--o{ EvalRun : team_id
+    Team ||--o{ Prompt : team_id
+    Team ||--o{ RequestRecord : team_id
+    Team ||--o{ ShadowResult : team_id
+    Team ||--o| TeamPolicy : team_id
+    Team {
+        int id PK
+        datetime created_at
+        string name UK
+        bool active
+    }
+    ApiKey {
+        int id PK
+        datetime created_at
+        int team_id FK
+        string key_hash UK
+        string role
+        bool revoked
+        int rpm
+    }
+    RequestRecord {
+        int id PK
+        datetime created_at
+        string request_id UK
+        int team_id FK
+        string status
+        string alias
+        string provider
+        string model
+        string prompt_ref
+        string cache
+        int input_tokens
+        int output_tokens
+        bigint cost_micro_usd
+        bool estimated
+        int duration_ms
+        int overhead_ms
+        bool fallback
+        json spans
+    }
+    ModelPrice {
+        int id PK
+        datetime created_at
+        string provider
+        string model
+        float input_usd_per_mtok
+        float output_usd_per_mtok
+        datetime effective_from
+    }
+    TeamPolicy {
+        int team_id PK,FK
+        string strategy
+        bigint daily_micro_usd
+        bigint monthly_micro_usd
+        bigint monthly_tokens
+        string action
+        string cheaper_alias
+        float warn_ratio
+        json blocked_topics
+        float cache_threshold
+        int cache_ttl
+        string shadow_alias
+        int shadow_percent
+    }
+    BudgetEvent {
+        int id PK
+        datetime created_at
+        int team_id FK
+        string kind
+        string request_id
+    }
+    Prompt {
+        int id PK
+        datetime created_at
+        int team_id FK
+        string key UK
+        string description
+    }
+    PromptVersion {
+        int id PK
+        datetime created_at
+        int prompt_id FK
+        int version UK
+        text content
+        string author
+        string note
+        bool published
+    }
+    PromptAlias {
+        int prompt_id PK,FK
+        string alias PK
+        int version
+    }
+    PromptAuditEvent {
+        int id PK
+        datetime created_at
+        int prompt_id FK
+        string action
+        int version
+        string alias
+        string actor
+    }
+    EvalDataset {
+        int id PK
+        datetime created_at
+        int team_id FK
+        string name
+        json examples
+    }
+    EvalRun {
+        int id PK
+        datetime created_at
+        int team_id FK
+        string status
+        json config
+        json summary
+        json results
+    }
+    ShadowResult {
+        int id PK
+        datetime created_at
+        int team_id FK
+        string request_id
+        json data
+    }
+  </div>
+</div>
+  </div>
+</body>
+</html>
