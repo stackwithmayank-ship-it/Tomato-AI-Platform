@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/static/:file*", "destination": "/:file*" },
+    { "source": "/admin/:path*", "destination": "https://tomato-ai-platform-svek.onrender.com/admin/:path*" },
+    { "source": "/v1/:path*", "destination": "https://tomato-ai-platform-svek.onrender.com/v1/:path*" },
+    { "source": "/health/:path*", "destination": "https://tomato-ai-platform-svek.onrender.com/health/:path*" },
+    { "source": "/metrics", "destination": "https://tomato-ai-platform-svek.onrender.com/metrics" }
+  ]
+}
