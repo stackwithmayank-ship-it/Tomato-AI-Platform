@@ -1,0 +1,18 @@
+# Python package metadata, runtime/dev dependencies, and pytest configuration.
+# Requires Python 3.12+ and bundles the app package along with static dashboard assets.
+[project]
+name = "tomato-ai-platform"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi", "uvicorn[standard]", "pydantic-settings", "sqlalchemy[asyncio]", "asyncpg", "alembic", "redis>=5", "httpx", "prometheus-client", "opentelemetry-api", "jsonschema", "openai"]
+[project.optional-dependencies]
+dev = ["pytest", "aiosqlite", "fakeredis", "pip-audit"]
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.package-data]
+app = ["static/*"]

@@ -1,0 +1,19 @@
+<!doctype html>
+<!--
+  Main HTML shell for the Tomato AI Platform admin dashboard.
+  Contains the admin token login form, sidebar navigation, provider status header,
+  main content container, and toast notification bar powered by /static/app.js.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tomato AI Platform</title><link rel="stylesheet" href="/static/app.css"></head>
+<body>
+<form id="login"><div class="brand"><i></i>Tomato AI</div><h1>Sign in to your gateway</h1>
+<p>Manage teams, spending, prompts and requests in one place.</p>
+<label>Admin token<input type="password" id="token" required autocomplete="current-password"></label><button>Sign in</button></form>
+<div id="app" hidden>
+<aside><div class="brand"><i></i>Tomato AI</div><nav id="nav"></nav><button id="logout" class="ghost">Sign out</button></aside>
+<main><header><div><h1 id="title"></h1><p id="hint"></p></div><div id="providers"></div></header><div id="view"></div></main>
+</div>
+<div id="msg" role="status"></div>
+<script src="/static/app.js"></script>
+</body></html>
